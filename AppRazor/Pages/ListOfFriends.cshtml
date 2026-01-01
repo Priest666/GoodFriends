@@ -1,0 +1,86 @@
+@page
+@model AppRazor.Pages.ListOfFriendsModel
+@{
+    ViewData["Title"] = "List friends";
+}
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@attribute [IgnoreAntiforgeryToken]
+
+<div class="container px-4 py-4" id="list-of-groups">
+    <h2 class="pb-2 border-bottom">
+        List of friends
+    </h2>
+
+    <p>Feel free to search after friends by their name, country or city they live in and include all their pets</p>
+    <p>The database contains @Model.NrOfGroups friends with the search criteria</p>
+
+    <form method="post" class="needs-validation" novalidate>
+        <div class="form-check mb-2">
+            <input asp-for="IncludePets" class="form-check-input" type="checkbox" id="includePets">
+            <label class="form-check-label" for="includePets">Show Pets</label>
+        </div>
+
+        <div class="row row-cols-1 row-cols-lg-4 align-items-stretch g-4 py-5">
+            <div class="col-md-7 col-lg-10">
+                <div class="row mb-2 text-center">
+                    <div class="col-md-6">
+                        <input asp-for="SearchFilter" class="form-control" type="search" placeholder="Search" aria-label="Search">
+                    </div>
+                    <div class="col-md-2">
+                        <button asp-page-handler="Search" class="btn btn-outline-success" type="submit">Search</button>
+                    </div>
+                </div>
+
+                <div class="row mb-2 text-center">
+                    @if (Model.Friends is not null)
+                    {
+                        @foreach (var item in Model.Friends)
+                        {
+                            <div class="col-md-10 themed-grid-col">
+                                <a href="~/ViewFriend?id=@item.FriendId">
+                                    @item.FirstName @item.LastName
+                                </a>
+
+                                @if (Model.IncludePets && item.Pets != null && item.Pets.Any())
+                                {
+                                    <ul class="list-group list-group-flush mt-1">
+                                        @foreach (var pet in item.Pets)
+                                        {
+                                            <li class="list-group-item">
+                                                @pet.Name (@pet.Kind)
+                                            </li>
+                                        }
+                                    </ul>
+                                }
+                            </div>
+                            <div class="col-md-2 themed-grid-col">
+                                <a href="~/Members/EditFriend?id=@item.FriendId" class="btn btn-secondary btn-sm m-1" type="button">Edit</a>                                            
+                            </div>
+                        }
+
+                        <nav aria-label="Standard pagination example">
+                            <ul class="pagination">
+                                <li class="page-item">
+                                    <a class="page-link" href="~/ListOfFriends?pagenr=@Model.PrevPageNr&search=@Model.SearchFilter&includePets=@Model.IncludePets" aria-label="Previous">
+                                        <span aria-hidden="true">&laquo;</span>
+                                    </a>
+                                </li>
+                                @for (int i = 0; i < Model.NrVisiblePages; i++)
+                                {
+                                    <li class="page-item">
+                                    <a class="page-link" href="~/ListOfFriends?pagenr=@i&search=@Model.SearchFilter&includePets=@Model.IncludePets">@(i + 1)</a>
+                                    </li>
+                                }
+                                <li class="page-item">
+                                    <a class="page-link" href="~/ListOfFriends?pagenr=@Model.NextPageNr&search=@Model.SearchFilter&includePets=@Model.IncludePets" aria-label="Next">
+                                        <span aria-hidden="true">&raquo;</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    }
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

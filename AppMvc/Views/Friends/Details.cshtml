@@ -1,0 +1,87 @@
+@model AppMvc.ViewModels.ViewFriendViewModel
+
+@{
+    ViewData["Title"] = "View Friend";
+}
+
+<div class="container px-4 py-4" id="view-group">
+    <h2 class="pb-2 border-bottom">
+        View details of a friend
+        <a asp-controller="Friends" asp-action="Edit" asp-route-id="@Model.Friend.FriendId">
+            <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em"><use xlink:href="#edit" /></svg>
+        </a>
+    </h2>
+
+    <form class="needs-validation" novalidate>
+        <div class="row row-cols-1 row-cols-lg-4 align-items-stretch g-4 py-5">
+            <div class="col-md-7 col-lg-10">
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <label class="form-label">FirstName</label>
+                        <input class="form-control" value="@Model.Friend.FirstName" readonly />
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="form-label">LastName</label>
+                        <input class="form-control" value="@Model.Friend.LastName" readonly />
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="form-label">Email</label>
+                        <input class="form-control" value="@Model.Friend.Email" readonly />
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="form-label">Birthday</label>
+                        <input class="form-control" value="@Model.Friend.Birthday" readonly />
+                    </div>
+                </div>
+
+                <div class="row g-1">
+                    <h3 class="pb-2">Address</h3>
+                    <div class="row mb-2 text-center">
+                        <div class="col-md-6 themed-grid-head-col">Street Address</div>
+                        <div class="col-md-2 themed-grid-head-col">ZipCode</div>
+                        <div class="col-md-2 themed-grid-head-col">City</div>
+                        <div class="col-md-2 themed-grid-head-col">Country</div>
+                    </div>
+                    <div class="row mb-2 text-center">
+                        <div class="col-md-6 themed-grid-col">@(Model.Address?.StreetAddress ?? "Null")</div>
+                        <div class="col-md-2 themed-grid-col">@Model.Address?.ZipCode</div>
+                        <div class="col-md-2 themed-grid-col">@(Model.Address?.City ?? "Null")</div>
+                        <div class="col-md-2 themed-grid-col">@(Model.Address?.Country ?? "Null")</div>
+                    </div>
+                </div>
+
+                <div class="row g-1">
+                    <h3 class="pb-2">Pets</h3>
+                    <div class="row mb-2 text-center">
+                        <div class="col-md-8 themed-grid-head-col">Name</div>
+                        <div class="col-md-2 themed-grid-head-col">Kind</div>
+                        <div class="col-md-2 themed-grid-head-col">Mood</div>
+                    </div>
+                    @foreach (var pet in Model.Pets)
+                    {
+                        <div class="row mb-2 text-center">
+                            <div class="col-md-8 themed-grid-col">@pet.Name</div>
+                            <div class="col-md-2 themed-grid-col">@pet.Kind</div>
+                            <div class="col-md-2 themed-grid-col">@pet.Mood</div>
+                        </div>
+                    }
+                </div>
+
+                <div class="row g-1">
+                    <h3 class="pb-2">Quotes</h3>
+                    <div class="row mb-2 text-center">
+                        <div class="col-md-8 themed-grid-head-col">Text</div>
+                        <div class="col-md-4 themed-grid-head-col">Author</div>
+                    </div>
+                    @foreach (var quote in Model.Quotes)
+                    {
+                        <div class="row mb-2 text-center">
+                            <div class="col-md-8 themed-grid-col">@quote.QuoteText</div>
+                            <div class="col-md-4 themed-grid-col">@quote.Author</div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,112 @@
+@model AppMvc.ViewModels.FriendsListViewModel
+
+@{
+    ViewData["Title"] = "List friends";
+}
+
+<div class="container px-4 py-4" id="list-of-groups">
+    <h2 class="pb-2 border-bottom">List of friends</h2>
+
+    <p>
+        Feel free to search after friends by their name, country or city they live in and include all their pets
+    </p>
+    <p>
+        The database contains @Model.NrOfGroups friends with the search criteria
+    </p>
+
+    <form asp-action="Index" method="post" class="needs-validation" novalidate>
+        <div class="form-check mb-2">
+            <input asp-for="IncludePets" class="form-check-input" />
+            <label asp-for="IncludePets" class="form-check-label">Show Pets</label>
+        </div>
+
+        <div class="row row-cols-1 row-cols-lg-4 align-items-stretch g-4 py-5">
+            <div class="col-md-7 col-lg-10">
+                <div class="row mb-2 text-center">
+                    <div class="col-md-6">
+                        <input asp-for="SearchFilter" class="form-control" placeholder="Search" />
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-outline-success" type="submit">
+                            Search
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row mb-2 text-center">
+                    @if (Model.Friends != null)
+                    {
+                        foreach (var item in Model.Friends)
+                        {
+                            <div class="col-md-10 themed-grid-col">
+                                <a asp-controller="Friends"
+                                   asp-action="Details"
+                                   asp-route-id="@item.FriendId">
+                                    @item.FirstName @item.LastName
+                                </a>
+
+                                @if (Model.IncludePets && item.Pets?.Any() == true)
+                                {
+                                    <ul class="list-group list-group-flush mt-1">
+                                        @foreach (var pet in item.Pets)
+                                        {
+                                            <li class="list-group-item">
+                                                @pet.Name (@pet.Kind)
+                                            </li>
+                                        }
+                                    </ul>
+                                }
+                            </div>
+
+                            <div class="col-md-2 themed-grid-col">
+                                <a asp-controller="Friends"
+                                   asp-action="Edit"
+                                   asp-route-id="@item.FriendId"
+                                   class="btn btn-secondary btn-sm m-1">
+                                    Edit
+                                </a>
+                            </div>
+                        }
+
+                        <nav>
+                            <ul class="pagination">
+                                <li class="page-item">
+                                    <a class="page-link"
+                                       asp-action="Index"
+                                       asp-route-pagenr="@Model.PrevPageNr"
+                                       asp-route-search="@Model.SearchFilter"
+                                       asp-route-includePets="@Model.IncludePets">
+                                        &laquo;
+                                    </a>
+                                </li>
+
+                                @for (int i = 0; i < Model.NrVisiblePages; i++)
+                                {
+                                    <li class="page-item">
+                                        <a class="page-link"
+                                           asp-action="Index"
+                                           asp-route-pagenr="@i"
+                                           asp-route-search="@Model.SearchFilter"
+                                           asp-route-includePets="@Model.IncludePets">
+                                            @(i + 1)
+                                        </a>
+                                    </li>
+                                }
+
+                                <li class="page-item">
+                                    <a class="page-link"
+                                       asp-action="Index"
+                                       asp-route-pagenr="@Model.NextPageNr"
+                                       asp-route-search="@Model.SearchFilter"
+                                       asp-route-includePets="@Model.IncludePets">
+                                        &raquo;
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    }
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
